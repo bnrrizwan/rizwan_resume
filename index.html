@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="MD_RIZWAN Cyber Portfolio and Digital Card Studio">
+<title>MD_RIZWAN | CYBER PORTFOLIO</title>
+<style>
+:root{--bg:#050505;--card:#101010;--text:#fff;--muted:#aaa;--red:#ff003c;--border:rgba(255,0,60,.4)}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;overflow-x:hidden}
+body.light{--bg:#eee;--card:#fff;--text:#111;--muted:#555}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;background:var(--red);border-radius:50%;box-shadow:0 0 10px var(--red);animation:float 9s linear infinite}
+@keyframes float{from{transform:translateY(100vh);opacity:0}20%{opacity:1}to{transform:translateY(-10vh);opacity:0}}
+.boot{position:fixed;inset:0;z-index:99999;background:#030303;display:grid;place-items:center;transition:.5s}
+.boot.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader{width:120px;height:120px;border:3px solid #32101a;border-top-color:var(--red);border-right-color:var(--red);border-radius:50%;animation:spin 1s linear infinite;position:relative}
+.loader:after{content:"";position:absolute;inset:17px;border:2px solid #32101a;border-bottom-color:var(--red);border-radius:50%;animation:spin 1.5s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(0,0,0,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--red);padding:13px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:20px;font-weight:900;color:var(--red);letter-spacing:1px}.logo span{color:white}
+.nav-links{display:flex;gap:17px;list-style:none}.nav-links a{font-size:12px;font-weight:bold}.nav-links a:hover,.nav-links a.active{color:var(--red)}
+.nav-tools{display:flex;gap:8px;align-items:center}.tool-btn{background:transparent;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:8px 10px}.menu-btn{display:none}.clock{font-size:11px;color:var(--red)}
+section{padding:85px 7%;scroll-margin-top:65px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:120px}
+.hero-box{width:100%;max-width:720px;background:rgba(10,10,10,.9);border:1px solid var(--red);border-radius:18px;padding:35px 20px;box-shadow:0 0 25px #ff003c33}
+.profile-wrap{width:145px;height:145px;border:3px solid var(--red);border-radius:50%;padding:5px;margin:0 auto 22px;box-shadow:0 0 25px var(--red);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 40px var(--red)}}
+.profile-img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#111}
+.status{display:inline-block;color:#00ff80;border:1px solid #00ff80;padding:5px 12px;border-radius:30px;font-size:12px;margin-bottom:18px}
+.hero h1{font-size:clamp(27px,6vw,48px);letter-spacing:2px}.hero h1 span{color:var(--red);text-shadow:0 0 15px var(--red)}
+.typing{color:var(--red);font-size:19px;font-weight:bold;margin-top:15px;min-height:25px}
+.hero-desc{color:#aaa;line-height:1.7;margin:20px auto;max-width:530px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);border:1px solid var(--red);color:white;padding:12px 18px;border-radius:7px;font-weight:bold;transition:.25s}
+.btn:hover{background:transparent;color:var(--red);box-shadow:0 0 15px var(--red);transform:translateY(-2px)}
+.outline{background:transparent;color:var(--red)}.btn-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section-title{text-align:center;color:var(--red);font-size:28px;letter-spacing:2px;text-shadow:0 0 12px var(--red)}
+.line{width:65px;height:3px;background:var(--red);margin:15px auto 30px;box-shadow:0 0 12px var(--red)}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:30px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card,.service,.skill{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:23px;transition:.3s}
+.card:hover,.service:hover{border-color:var(--red);box-shadow:0 0 18px #ff003c33;transform:translateY(-4px)}
+.card h3,.service h3{color:var(--red);margin-bottom:12px}.card p,.service p{color:var(--muted);line-height:1.7}
+.info{list-style:none}.info li{padding:10px 0;border-bottom:1px solid var(--border)}.info span{color:var(--red);font-weight:bold}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.skill{padding:18px}
+.skill-head{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:bold}.skill-head span:last-child{color:var(--red)}
+.progress{height:8px;background:#333;border-radius:10px;overflow:hidden}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#800020,#ff003c);transition:width 1.5s}
+.service{text-align:center;cursor:pointer;min-height:205px}.service .icon{font-size:34px;margin-bottom:13px}.service h3{font-size:15px}.service p{font-size:13px}
+.project-number{font-size:35px;color:var(--red);font-weight:bold;margin-bottom:12px}
+.reveal{opacity:0;transform:translateY(20px);transition:.65s}.reveal.show{opacity:1;transform:none}
+.contact-box{max-width:650px;margin:auto;text-align:center;background:var(--card);border:1px solid var(--red);padding:30px;border-radius:18px;box-shadow:0 0 20px #ff003c33}
+.contact-box p{color:var(--muted);line-height:1.7;margin:15px 0}
+.social-grid{display:grid;gap:13px;margin-top:25px}
+.social-btn{--social:#ff003c;display:flex;align-items:center;gap:15px;width:100%;min-height:75px;padding:13px 17px;border:1px solid color-mix(in srgb,var(--social) 65%,transparent);border-radius:13px;background:#ffffff08;text-align:left;transition:.3s}
+.social-btn.instagram{--social:#e1306c}.social-btn.whatsapp{--social:#25D366}.social-btn.telegram{--social:#229ED9}
+.social-btn:hover{transform:translateY(-3px);box-shadow:0 0 18px color-mix(in srgb,var(--social) 35%,transparent)}
+/* UPDATED VECTOR SOCIAL ICONS */
+.social-icon{
+ width:50px;
+ height:50px;
+ min-width:50px;
+ display:grid;
+ place-items:center;
+ border-radius:13px;
+ color:var(--social);
+ background:color-mix(in srgb,var(--social) 13%,transparent);
+ border:1px solid color-mix(in srgb,var(--social) 55%,transparent);
+ box-shadow:0 0 14px color-mix(in srgb,var(--social) 20%,transparent);
+ transition:.3s;
+}
+.social-btn:hover .social-icon{
+ transform:scale(1.08);
+ box-shadow:0 0 20px color-mix(in srgb,var(--social) 35%,transparent);
+}
+.social-icon svg{
+ width:28px;
+ height:28px;
+ display:block;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+.social-icon .icon-fill{fill:currentColor;stroke:none}
+.social-content{display:flex;flex-direction:column;gap:5px;flex:1}.social-name{font-size:14px;font-weight:900;color:white}.social-handle{font-size:11px;color:#999}.social-arrow{color:var(--social);font-size:22px}
+.id-card-section{text-align:center}.id-card{width:100%;max-width:430px;margin:auto;padding:22px;background:linear-gradient(140deg,#080808,#171717 55%,#090909);border:1px solid #ff003c;border-radius:18px;box-shadow:0 0 25px #ff003c4d;position:relative;overflow:hidden;text-align:left;color:white}
+.id-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ff003c66;padding-bottom:15px}
+.id-brand{font-weight:900;color:#ff003c;font-size:17px}.id-label{font-size:9px;color:#aaa;border:1px solid #ff003c;padding:5px 8px;border-radius:4px}
+.id-main{display:flex;gap:16px;align-items:center;padding:20px 0 16px}
+.id-photo{width:100px;height:100px;border-radius:12px;border:2px solid #ff003c;object-fit:cover;background:#111}
+.id-name{font-size:22px;font-weight:900}.id-role{font-size:11px;color:#ff003c;margin-top:7px;font-weight:bold}.id-username{font-size:11px;color:#aaa;margin-top:7px}
+.id-divider{height:1px;background:#ff003c55;margin:5px 0 15px}.id-details{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.id-detail small{display:block;color:#777;font-size:9px;margin-bottom:5px}.id-detail strong{font-size:11px;overflow-wrap:anywhere}
+.id-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid #ff003c55}
+.id-socials{display:flex;flex-direction:column;gap:7px}.id-socials span{font-size:10px;color:#ddd}.id-socials b{color:#ff003c}
+#qrCode{width:90px;height:90px;background:white;padding:5px;border-radius:5px;display:grid;place-items:center}#qrCode img,#qrCode canvas{max-width:100%;max-height:100%}
+.id-footer{font-size:8px;color:#777;margin-top:15px;text-align:center;letter-spacing:2px}
+.id-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.id-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+.studio{background:var(--card);border:1px solid var(--red);border-radius:16px;padding:22px;margin-top:30px;text-align:left}
+.studio h3{color:var(--red);margin-bottom:8px}.studio-intro{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+.field label{font-size:11px;color:var(--red);font-weight:bold;letter-spacing:.5px}
+.field input,.field select,.field textarea{width:100%;padding:12px;background:#080808;color:#fff;border:1px solid #55202d;border-radius:7px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 8px #ff003c44}
+.field textarea{min-height:75px;resize:vertical}
+.checkline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:12px}
+.template-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0 12px}
+.template-head h3{color:var(--red);font-size:15px}
+.template-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.template{border:1px solid #444;border-radius:9px;padding:7px;background:#080808;color:white;text-align:center;transition:.2s}
+.template.active{border:2px solid var(--red);box-shadow:0 0 12px #ff003c66}
+.template-preview{height:68px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;letter-spacing:1px;overflow:hidden}
+.template small{display:block;margin-top:7px;color:#aaa;font-size:10px}
+.card-preview-wrap{margin:22px auto 0;max-width:650px}
+.public-card{width:100%;aspect-ratio:1.586/1;min-height:230px;max-height:410px;position:relative;overflow:hidden;border-radius:17px;padding:5%;display:flex;flex-direction:column;justify-content:space-between;color:white;background:linear-gradient(135deg,#101010,#333);border:1px solid #ffffff44;box-shadow:0 12px 35px #0008;text-align:left}
+.public-card:before{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff22;right:-15%;top:-45%;box-shadow:0 0 0 20px #ffffff08,0 0 0 45px #ffffff05}
+.public-card>*{position:relative;z-index:1}
+.public-card .pc-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:clamp(9px,2vw,13px);letter-spacing:1px}
+.pc-main{display:flex;align-items:center;gap:4%;min-width:0}
+.pc-avatar{width:24%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:2px solid #ffffffaa;background:#222}
+.pc-name{font-size:clamp(17px,4vw,29px);font-weight:900;overflow-wrap:anywhere}.pc-role{font-size:clamp(9px,2vw,13px);margin-top:6px;opacity:.8}
+.pc-bottom{display:flex;justify-content:space-between;gap:10px;align-items:end;font-size:clamp(8px,1.8vw,11px);overflow-wrap:anywhere}
+.pc-contact{line-height:1.7}.pc-brand{font-size:clamp(8px,1.8vw,11px);font-weight:bold;letter-spacing:1px;text-align:right}
+.card-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.upload-preview{width:65px;height:65px;object-fit:cover;border:1px solid var(--red);border-radius:8px;display:none}
+.modal-backdrop{position:fixed;inset:0;background:#000d;z-index:5000;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{width:100%;max-width:620px;max-height:85vh;overflow:auto;background:#101010;border:1px solid var(--red);border-radius:15px;padding:25px;box-shadow:0 0 35px #ff003c44}
+.modal h2{color:var(--red);margin-bottom:12px}.modal p{color:#bbb;line-height:1.7;margin:10px 0}.modal-close{float:right;background:none;border:1px solid var(--red);color:var(--red);padding:5px 10px;border-radius:5px}
+.modal ul{color:#ccc;line-height:1.9;padding-left:20px;margin:12px 0}
+footer{text-align:center;padding:25px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;line-height:2}footer span{color:var(--red)}
+.visitor-panel{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px auto 4px;max-width:520px}
+.visitor-stat{min-width:145px;padding:13px 18px;background:linear-gradient(145deg,#111,#080808);border:1px solid #ff003c88;border-radius:12px;box-shadow:0 0 16px #ff003c18;text-align:center}
+.visitor-stat strong{display:block;color:#ff003c;font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.visitor-stat small{display:block;color:#aaa;font-size:10px;letter-spacing:1.4px;margin-top:5px}.visitor-live{font-size:10px;color:#00e676;letter-spacing:1px;margin-top:9px}.visitor-live:before{content:"";display:inline-block;width:7px;height:7px;background:#00e676;border-radius:50%;margin-right:7px;box-shadow:0 0 8px #00e676}
+.top-btn{position:fixed;bottom:20px;right:18px;width:43px;height:43px;background:var(--red);color:white;border:0;border-radius:50%;font-size:23px;display:none;z-index:900}
+.whatsapp-float{position:fixed;left:18px;bottom:20px;width:49px;height:49px;background:#25D366;color:white;border-radius:50%;display:grid;place-items:center;font-size:25px;z-index:950;box-shadow:0 0 15px #25D366}
+.admin-note{border:1px dashed #ff003c;padding:12px;border-radius:8px;color:#bbb;font-size:12px;line-height:1.6;margin-top:15px}
+@media(max-width:900px){.navbar{padding:12px 4%}.menu-btn{display:block}.nav-links{position:absolute;top:58px;left:0;width:100%;background:#080808;display:flex;flex-direction:column;gap:0;max-height:0;overflow:hidden;transition:.35s;border-bottom:1px solid var(--red)}.nav-links.open{max-height:600px}.nav-links a{display:block;padding:13px;text-align:center}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.template-grid{grid-template-columns:repeat(4,1fr)}section{padding:75px 5%}}
+@media(max-width:520px){.skills-grid,.grid3{grid-template-columns:1fr}.template-grid{grid-template-columns:repeat(3,1fr)}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero-box{padding:28px 12px}.profile-wrap{width:125px;height:125px}.contact-box{padding:23px 15px}.id-card{padding:17px}.id-photo{width:82px;height:82px}.id-name{font-size:18px}.clock{font-size:9px}.public-card{min-height:210px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<style>
+/* PRIVATE ADMIN CONSOLE */
+.admin-launch{position:fixed;left:14px;bottom:14px;z-index:90;background:#111;border:1px solid #ff003c;color:#ff315c;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;box-shadow:0 0 18px #ff003c44}
+.admin-overlay{position:fixed;inset:0;z-index:9999;background:#030305ed;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(10px)}
+.admin-overlay.open{display:flex}
+.admin-box{width:min(920px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#151515,#070707);border:1px solid #ff003c;border-radius:18px;padding:22px;box-shadow:0 0 45px #ff003c33;color:#eee}
+.admin-box h2,.admin-box h3{color:#ff315c;margin:0 0 12px}
+.admin-box input{width:100%;padding:13px;margin:7px 0 12px;background:#090909;border:1px solid #444;border-radius:9px;color:white}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.admin-actions button{background:#ff003c;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}
+.admin-actions .secondary{background:#242424;border:1px solid #555}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.admin-stat{background:#101010;border:1px solid #343434;border-left:3px solid #ff003c;border-radius:12px;padding:16px}
+.admin-stat strong{display:block;font-size:26px;color:#fff;margin-bottom:5px}
+.admin-stat small{color:#aaa;letter-spacing:1px}
+.admin-status{font-size:13px;color:#aaa;line-height:1.5;white-space:pre-wrap}
+.admin-close{float:right;background:transparent!important;border:1px solid #555!important;color:#ddd!important}
+.admin-hidden{display:none!important}
+</style>
+</head>
+
+<body>
+<div class="boot" id="boot" aria-hidden="true"><div class="loader"></div></div>
+<canvas id="matrix"></canvas><div id="particles"></div>
+
+<nav class="navbar">
+<a href="#home" class="logo">MD_<span>RIZWAN</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">HOME</a></li><li><a href="#about">ABOUT</a></li><li><a href="#skills">SKILLS</a></li><li><a href="#services">MY EXPERTISE</a></li><li><a href="#projects">PROJECTS</a></li><li><a href="#certificates">CERTIFICATES</a></li><li><a href="#identity">MY ID</a></li><li><a href="#contact">CONTACT</a></li>
+</ul>
+<div class="nav-tools"><span class="clock" id="clock">00:00:00</span><button class="tool-btn" id="themeBtn" aria-label="Toggle theme">☀</button><button class="tool-btn menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button></div>
+</nav>
+
+<main>
+<section class="hero" id="home"><div class="hero-box">
+<div class="profile-wrap"><img class="profile-img" id="profileImage" src="https://dl.dropboxusercontent.com/scl/fi/cxk4axrtlkddq36ck6bnl/file_00000000af0c92089c2b5cad705b787c.png?rlkey=yuzmo1o779we6840o7onjh3ie" alt="MD RIZWAN Profile" referrerpolicy="no-referrer"></div>
+<div class="status">● DIGITAL PROFILE ACTIVE</div><h1>MD_<span>RIZWAN</span></h1><div class="typing" id="typing"></div>
+<p class="hero-desc">Exploring the digital world through programming, cybersecurity, technology and innovation. Turning creative ideas into digital projects.</p>
+<div class="btn-row"><a href="#about" class="btn">EXPLORE PROFILE</a><a href="https://wa.me/919939281615" target="_blank" rel="noopener" class="btn outline">WHATSAPP ME</a></div>
+</div></section>
+
+<section id="about"><h2 class="section-title reveal">ABOUT ME</h2><div class="line"></div><p class="subtitle reveal">Get to know more about my profile.</p>
+<div class="grid2"><div class="card reveal"><h3>WHO AM I?</h3><p>Hello! I am MD_RIZWAN, a technology enthusiast interested in ethical hacking, cybersecurity, software development and programming. I enjoy learning new technologies and creating innovative digital projects.</p></div>
+<div class="card reveal"><h3>PROFILE INFORMATION</h3><ul class="info"><li><span>NAME :</span> MD RIZWAN</li><li><span>USERNAME :</span> @_bnr_rizwan</li><li><span>FIELD :</span> Technology & Development</li><li><span>INTEREST :</span> Cyber Security</li><li><span>LANGUAGES :</span> Python, Java, C++</li><li><span>STATUS :</span> Learning & Building</li></ul><button class="btn" style="margin-top:18px" id="copyBtn">COPY USERNAME</button></div></div></section>
+
+<section id="skills"><h2 class="section-title reveal">SKILLS & EXPERTISE</h2><div class="line"></div><p class="subtitle reveal">My technical interests and programming skills.</p>
+<div class="skills-grid">
+<div class="skill reveal"><div class="skill-head"><span>Python Programming</span><span>90%</span></div><div class="progress"><div class="progress-bar" data-width="90%"></div></div></div>
+<div class="skill reveal"><div class="skill-head"><span>HTML / CSS / JS</span><span>85%</span></div><div class="progress"><div class="progress-bar" data-width="85%"></div></div></div>
+<div class="skill reveal"><div class="skill-head"><span>Cyber Security</span><span>80%</span></div><div class="progress"><div class="progress-bar" data-width="80%"></div></div></div>
+<div class="skill reveal"><div class="skill-head"><span>Java Programming</span><span>75%</span></div><div class="progress"><div class="progress-bar" data-width="75%"></div></div></div>
+<div class="skill reveal"><div class="skill-head"><span>Linux & Networking</span><span>80%</span></div><div class="progress"><div class="progress-bar" data-width="80%"></div></div></div>
+<div class="skill reveal"><div class="skill-head"><span>Database Security</span><span>70%</span></div><div class="progress"><div class="progress-bar" data-width="70%"></div></div></div>
+</div></section>
+
+<section id="services"><h2 class="section-title reveal">MY EXPERTISE</h2><div class="line"></div><p class="subtitle reveal">Select a service to explore the work and request a project.</p>
+<div class="grid3" id="serviceGrid">
+<div class="service reveal" data-service="Cyber Security"><div class="icon">🛡️</div><h3>CYBER SECURITY</h3><p>Security awareness, system protection and defensive security practices.</p></div>
+<div class="service reveal" data-service="Web Development"><div class="icon">💻</div><h3>WEB DEVELOPMENT</h3><p>Responsive websites using HTML, CSS and JavaScript.</p></div>
+<div class="service reveal" data-service="Python Development"><div class="icon">🐍</div><h3>PYTHON DEVELOPMENT</h3><p>Python scripting, automation and application development.</p></div>
+<div class="service reveal" data-service="Security Testing"><div class="icon">🔐</div><h3>SECURITY TESTING</h3><p>Authorized application security testing and vulnerability assessment.</p></div>
+<div class="service reveal" data-service="App Development"><div class="icon">📱</div><h3>APP DEVELOPMENT</h3><p>Android applications and mobile technology exploration.</p></div>
+<div class="service reveal" data-service="AI Technology"><div class="icon">🤖</div><h3>AI TECHNOLOGY</h3><p>Artificial intelligence and intelligent applications.</p></div>
+</div></section>
+
+<section id="projects"><h2 class="section-title reveal">MY PROJECTS</h2><div class="line"></div><p class="subtitle reveal">Creative ideas and digital experiments.</p>
+<div class="grid3"><div class="card reveal"><div class="project-number">01</div><h3>AI APPLICATION</h3><p>AI-powered application development and experiments.</p></div><div class="card reveal"><div class="project-number">02</div><h3>SECURITY TOOLS</h3><p>Educational security utilities and testing tools.</p></div><div class="card reveal"><div class="project-number">03</div><h3>WEB PROJECTS</h3><p>Responsive websites and interactive web experiences.</p></div></div></section>
+
+<section id="certificates"><h2 class="section-title reveal">CERTIFICATES & ACHIEVEMENTS</h2><div class="line"></div><p class="subtitle reveal">Training, certificates and achievements.</p><div class="grid3" id="certificateGallery"></div></section>
+
+<section id="identity" class="id-card-section"><h2 class="section-title reveal">DIGITAL IDENTITY</h2><div class="line"></div><p class="subtitle reveal">MY OFFICIAL DIGITAL PROFILE CARD</p>
+<div class="id-card reveal" id="identityCard"><div class="id-top"><div class="id-brand">MD_RIZWAN</div><div class="id-label">DIGITAL IDENTITY</div></div>
+<div class="id-main"><img class="id-photo" id="idPhoto" src="https://dl.dropboxusercontent.com/scl/fi/cxk4axrtlkddq36ck6bnl/file_00000000af0c92089c2b5cad705b787c.png?rlkey=yuzmo1o779we6840o7onjh3ie" alt="Rizwan profile photo"><div><div class="id-name">MD RIZWAN</div><div class="id-role">TECH ENTHUSIAST</div><div class="id-username">@_bnr_rizwan</div></div></div>
+<div class="id-divider"></div><div class="id-details"><div class="id-detail"><small>FIELD</small><strong>TECHNOLOGY</strong></div><div class="id-detail"><small>INTEREST</small><strong>CYBER SECURITY</strong></div><div class="id-detail"><small>INSTAGRAM</small><strong>@_bnr_rizwan</strong></div><div class="id-detail"><small>TELEGRAM</small><strong>@devil147</strong></div><div class="id-detail"><small>WHATSAPP</small><strong>+91 9939281615</strong></div><div class="id-detail"><small>STATUS</small><strong>LEARNING & BUILDING</strong></div></div>
+<div class="id-bottom"><div class="id-socials"><span><b>●</b> INSTAGRAM</span><span><b>●</b> WHATSAPP</span><span><b>●</b> TELEGRAM</span></div><div id="qrCode" aria-label="QR code"></div></div><div class="id-footer">PERSONAL DIGITAL ID CARD • MD_RIZWAN</div></div>
+<div class="id-actions reveal"><button class="btn" id="downloadID">⬇ DOWNLOAD ID CARD</button><button class="btn outline" id="shareID">↗ SHARE PROFILE</button></div>
+<p class="id-note reveal">Scan the QR code to view my digital contact details.</p>
+
+<div class="studio reveal" id="cardStudio">
+<h3>✦ CREATE YOUR OWN DIGITAL ID CARD</h3>
+<p class="studio-intro">Choose a design, upload your photo, enter your details and create a high-resolution card. Your card is generated in this browser; no account is needed for the basic card creator.</p>
+<div class="form-grid">
+<div class="field"><label for="cardName">YOUR NAME</label><input id="cardName" maxlength="40" placeholder="Enter your name" value="YOUR NAME"></div>
+<div class="field"><label for="cardRole">DESIGNATION / ROLE</label><input id="cardRole" maxlength="45" placeholder="e.g. Freelancer"></div>
+<div class="field"><label for="cardOrg">COMPANY / BRAND</label><input id="cardOrg" maxlength="45" placeholder="Company or brand"></div>
+<div class="field"><label for="cardPhone">WHATSAPP / PHONE</label><input id="cardPhone" maxlength="25" placeholder="+91 00000 00000"></div>
+<div class="field"><label for="cardInstagram">INSTAGRAM / WEBSITE</label><input id="cardInstagram" maxlength="60" placeholder="@username or website"></div>
+<div class="field"><label for="cardEmail">EMAIL</label><input id="cardEmail" maxlength="70" placeholder="name@example.com"></div>
+<div class="field full"><label for="cardPhoto">UPLOAD PROFILE PHOTO</label><input id="cardPhoto" type="file" accept="image/*"><img id="uploadPreview" class="upload-preview" alt="Selected photo preview"></div>
+</div>
+<label class="checkline"><input type="checkbox" id="hidePhone"> Hide phone number (show first 3 digits + X + last 2 digits)</label>
+<label class="checkline"><input type="checkbox" id="hideEmail"> Hide email address on card</label>
+<div class="template-head"><h3>CHOOSE YOUR CARD DESIGN — 50+ STYLES</h3><span style="font-size:11px;color:#999" id="templateCount">50 designs</span></div>
+<div class="template-grid" id="templateGrid"></div>
+<div class="card-preview-wrap"><div class="public-card" id="publicCard">
+<div class="pc-top"><strong id="pcOrg">YOUR BRAND</strong><span>DIGITAL IDENTITY</span></div>
+<div class="pc-main"><img class="pc-avatar" id="pcAvatar" alt="Card profile"><div><div class="pc-name" id="pcName">YOUR NAME</div><div class="pc-role" id="pcRole">YOUR DESIGNATION</div></div></div>
+<div class="pc-bottom"><div class="pc-contact"><div id="pcPhone">PHONE: +91 00000 00000</div><div id="pcInstagram">SOCIAL: @username</div><div id="pcEmail">EMAIL: name@example.com</div></div><div class="pc-brand">PERSONAL<br>PROFILE CARD</div></div>
+</div></div>
+<div class="card-actions"><button class="btn" id="downloadPublicCard">⬇ DOWNLOAD 4K CARD</button><button class="btn outline" id="resetCard">RESET DETAILS</button></div>
+<div class="admin-note">Privacy: phone/email hiding affects only the generated card display. Your entered values are not uploaded by this card creator. For Firebase cloud saving, user accounts and a secure admin dashboard, configure the Firebase section in the script and enable the matching Firebase services and security rules.</div>
+</div>
+</section>
+
+<section id="contact"><h2 class="section-title reveal">GET IN TOUCH</h2><div class="line"></div><p class="subtitle reveal">Connect with me through social platforms.</p>
+<div class="contact-box reveal"><h2 style="color:var(--red)">LET'S CONNECT</h2><p>Interested in technology, development and cybersecurity? Let's connect and share ideas.</p>
+<div class="social-grid">
+
+<!-- INSTAGRAM VECTOR ICON -->
+<a class="social-btn instagram" href="https://www.instagram.com/_bnr_rizwan/" target="_blank" rel="noopener noreferrer">
+<span class="social-icon">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="3" width="18" height="18" rx="5"></rect>
+<circle cx="12" cy="12" r="4.2"></circle>
+<circle class="icon-fill" cx="17.6" cy="6.7" r="1.2"></circle>
+</svg>
+</span>
+<span class="social-content"><span class="social-name">INSTAGRAM</span><span class="social-handle">@_bnr_rizwan</span></span>
+<span class="social-arrow">↗</span>
+</a>
+
+<!-- WHATSAPP VECTOR ICON -->
+<a class="social-btn whatsapp" href="https://wa.me/919939281615" target="_blank" rel="noopener noreferrer">
+<span class="social-icon">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M20.3 11.7a8.3 8.3 0 0 1-12.2 7.4L3 20.3l1.3-4.9a8.3 8.3 0 1 1 16-3.7Z"></path>
+<path d="M8.5 7.8c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-.9.5-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.1 3.3 5.1 4.5 2.5 1 3 .8 3.5.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.7-.4l-2-.9c-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5Z"></path>
+</svg>
+</span>
+<span class="social-content"><span class="social-name">WHATSAPP</span><span class="social-handle">+91 9939281615</span></span>
+<span class="social-arrow">↗</span>
+</a>
+
+<!-- TELEGRAM VECTOR ICON -->
+<a class="social-btn telegram" href="https://t.me/devil147" target="_blank" rel="noopener noreferrer">
+<span class="social-icon">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path class="icon-fill" d="M21.5 4.3 18.3 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.8-8c.4-.4-.1-.6-.6-.2L6.3 14l-4.6-1.4c-1-.3-1-1 .2-1.5L19.8 4c.9-.3 1.8.2 1.7.3Z"></path>
+</svg>
+</span>
+<span class="social-content"><span class="social-name">TELEGRAM</span><span class="social-handle">@devil147</span></span>
+<span class="social-arrow">↗</span>
+</a>
+
+</div></div></section>
+</main>
+
+<footer>
+<div class="visitor-panel" aria-live="polite">
+ <div class="visitor-stat"><strong id="totalVisitors">—</strong><small>TOTAL VISITORS</small></div>
+ <div class="visitor-stat"><strong id="todayVisitors">—</strong><small>VISITS TODAY</small></div>
+</div>
+<div class="visitor-live" id="visitorStatus">LIVE VISITOR COUNTER</div>
+<p>© <span id="year"></span> MD_RIZWAN | ALL RIGHTS RESERVED</p><p>DESIGNED WITH ❤️ BY @_bnr_rizwan</p></footer>
+
+<a class="whatsapp-float" href="https://wa.me/919939281615" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">☎</a>
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<div class="modal-backdrop" id="serviceModal"><div class="modal"><button class="modal-close" id="closeModal">CLOSE ✕</button><h2 id="modalTitle">SERVICE</h2><p id="modalIntro"></p><ul id="modalList"></ul><p id="modalNote"></p><a class="btn" id="serviceContact" href="https://wa.me/919939281615" target="_blank" rel="noopener noreferrer">DISCUSS YOUR PROJECT ↗</a></div></div>
+
+<button class="admin-launch" id="adminLaunch" aria-label="Admin access" title="Admin access">⌘</button>
+<div class="admin-overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-label="Private Admin Dashboard">
+ <div class="admin-box">
+  <button class="admin-actions admin-close" id="adminClose">CLOSE ✕</button>
+  <h2>MD_RIZWAN / ADMIN CONSOLE</h2>
+  <p class="admin-status">PRIVATE ACCESS • AUTHORIZED ADMIN ONLY</p>
+  <section id="adminLogin">
+   <h3>Admin Authentication</h3>
+   <label for="adminEmail">Authorized email</label>
+   <input id="adminEmail" type="email" value="gma360860@gmail.com" autocomplete="username" readonly>
+   <label for="adminPassword">Password</label>
+   <input id="adminPassword" type="password" placeholder="Enter your Firebase password" autocomplete="current-password">
+   <div class="admin-actions"><button id="adminSignIn">SECURE LOGIN</button></div>
+   <p class="admin-status" id="adminLoginStatus">Sign in with the authorized Firebase account. Public registration is disabled.</p>
+  </section>
+  <section id="adminDashboard" class="admin-hidden">
+   <div class="admin-actions"><button id="adminRefresh">REFRESH DATA</button><button class="secondary" id="adminSignOut">LOG OUT</button></div>
+   <h3>Live Website Analytics</h3>
+   <div class="admin-grid">
+    <div class="admin-stat"><strong id="adminTotal">—</strong><small>TOTAL VISITORS</small></div>
+    <div class="admin-stat"><strong id="adminToday">—</strong><small>TODAY'S VISITORS</small></div>
+    <div class="admin-stat"><strong id="adminUpdated">—</strong><small>LAST UPDATED</small></div>
+   </div>
+   <p class="admin-status" id="adminDashboardStatus">Connecting to Firestore…</p>
+   <p class="admin-status">Other modules (messages, user records and ID management) can be enabled after their Firestore collections and security rules are configured.</p>
+  </section>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script type="module">
+const FIREBASE_CONFIG = {
+ apiKey: "PASTE_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_PROJECT.appspot.com",
+ messagingSenderId: "YOUR_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+const FIREBASE_ENABLED = FIREBASE_CONFIG.apiKey !== "PASTE_API_KEY";
+let firebaseServices = null;
+if(FIREBASE_ENABLED){
+ try{
+  const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+  const {getAuth}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+  const {getFirestore}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+  const {getStorage}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js");
+  const app=initializeApp(FIREBASE_CONFIG);
+  firebaseServices={auth:getAuth(app),db:getFirestore(app),storage:getStorage(app)};
+ }catch(error){console.error("Firebase initialization failed:",error);}
+}
+window.firebaseServices=firebaseServices;
+
+/* REAL-TIME VISITOR COUNTER */
+const totalEl=document.getElementById("totalVisitors");
+const todayEl=document.getElementById("todayVisitors");
+const visitorStatus=document.getElementById("visitorStatus");
+const dateKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;};
+const showCount=(el,n)=>{if(el)el.textContent=Number(n||0).toLocaleString("en-IN");};
+if(FIREBASE_ENABLED && firebaseServices){
+ try{
+  const {doc,runTransaction,onSnapshot}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+  const db=firebaseServices.db;
+  const totalRef=doc(db,"siteStats","visitors");
+  const dayRef=doc(db,"siteStats",`daily_${dateKey()}`);
+  const totalKey="md_rizwan_total_visit_counted_v1";
+  const dailyKey=`md_rizwan_daily_visit_${dateKey()}`;
+  await runTransaction(db,async tx=>{
+   const totalSnap=await tx.get(totalRef);
+   const daySnap=await tx.get(dayRef);
+   const totalAlready=localStorage.getItem(totalKey)==="1";
+   const dayAlready=localStorage.getItem(dailyKey)==="1";
+   if(!totalSnap.exists())tx.set(totalRef,{count:totalAlready?0:1,updatedAt:Date.now()});
+   else if(!totalAlready)tx.update(totalRef,{count:(Number(totalSnap.data().count)||0)+1,updatedAt:Date.now()});
+   if(!daySnap.exists())tx.set(dayRef,{count:dayAlready?0:1,updatedAt:Date.now()});
+   else if(!dayAlready)tx.update(dayRef,{count:(Number(daySnap.data().count)||0)+1,updatedAt:Date.now()});
+  });
+  localStorage.setItem(totalKey,"1");localStorage.setItem(dailyKey,"1");
+  onSnapshot(totalRef,s=>showCount(totalEl,s.exists()?s.data().count:0),e=>{console.error(e);visitorStatus.textContent="VISITOR COUNTER TEMPORARILY UNAVAILABLE";});
+  onSnapshot(dayRef,s=>showCount(todayEl,s.exists()?s.data().count:0),e=>console.error(e));
+  visitorStatus.textContent="LIVE • REAL-TIME VISITOR COUNT";
+ }catch(error){console.error("Visitor counter error:",error);visitorStatus.textContent="COUNTER SETUP REQUIRED";}
+}else{
+ visitorStatus.textContent="CONNECT FIREBASE TO ACTIVATE LIVE COUNTER";
+}
+
+/* BOOT */
+window.addEventListener("load",()=>setTimeout(()=>document.getElementById("boot").classList.add("hide"),3000));
+
+/* CERTIFICATES */
+const CERTIFICATE_ADMIN={items:[]};
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const gallery=document.getElementById("certificateGallery");
+if(!CERTIFICATE_ADMIN.items.length){gallery.innerHTML='<div class="card" style="grid-column:1/-1;text-align:center;color:#aaa">Certificate gallery is ready. Add your real certificate entries in CERTIFICATE_ADMIN.</div>';}
+else{gallery.innerHTML=CERTIFICATE_ADMIN.items.map(x=>`<article class="card reveal"><a href="${esc(x.image)}" target="_blank"><img src="${esc(x.image)}" alt="${esc(x.title)}" style="width:100%;max-height:220px;object-fit:contain;background:#080808"></a><h3 style="margin-top:12px">${esc(x.title)}</h3><p>${esc(x.organization)} · ${esc(x.date)}</p></article>`).join("");}
+
+/* UPDATED PROFILE IMAGE FALLBACK */
+const PROFILE_IMAGE_URL="https://dl.dropboxusercontent.com/scl/fi/cxk4axrtlkddq36ck6bnl/file_00000000af0c92089c2b5cad705b787c.png?rlkey=yuzmo1o779we6840o7onjh3ie";
+function imageFallback(img){
+ img.addEventListener("error",function(){
+  if(!this.dataset.retry){
+   this.dataset.retry="1";
+   this.src="https://www.dropbox.com/scl/fi/cxk4axrtlkddq36ck6bnl/file_00000000af0c92089c2b5cad705b787c.png?rlkey=yuzmo1o779we6840o7onjh3ie&raw=1";
+  }
+ });
+}
+imageFallback(document.getElementById("profileImage"));
+imageFallback(document.getElementById("idPhoto"));
+
+/* MATRIX */
+const canvas=document.getElementById("matrix"),ctx=canvas.getContext("2d"),matrixText="MD_RIZWAN 01 ",fontSize=17;let drops=[],matrixRunning=false;
+function resizeCanvas(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);drops=Array(Math.ceil(innerWidth/fontSize)).fill(1);}
+resizeCanvas();addEventListener("resize",resizeCanvas);
+function drawMatrix(){if(document.hidden){matrixRunning=false;return;}ctx.fillStyle="rgba(0,0,0,.12)";ctx.fillRect(0,0,innerWidth,innerHeight);ctx.fillStyle="#ff003c";ctx.font=fontSize+"px monospace";for(let i=0;i<drops.length;i++){ctx.fillText(matrixText[Math.floor(Math.random()*matrixText.length)],i*fontSize,drops[i]*fontSize);if(drops[i]*fontSize>innerHeight&&Math.random()>.98)drops[i]=0;drops[i]++;}requestAnimationFrame(drawMatrix);}
+function startMatrix(){if(!matrixRunning){matrixRunning=true;requestAnimationFrame(drawMatrix);}}document.addEventListener("visibilitychange",()=>{if(!document.hidden){matrixRunning=false;startMatrix();}});startMatrix();
+
+/* PARTICLES */
+const particles=document.getElementById("particles");for(let i=0;i<25;i++){const p=document.createElement("span");p.className="particle";p.style.left=Math.random()*100+"%";p.style.animationDuration=5+Math.random()*8+"s";p.style.animationDelay=-Math.random()*10+"s";particles.appendChild(p);}
+
+/* CLOCK / TYPING */
+function updateClock(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("en-IN",{hour12:true});}updateClock();setInterval(updateClock,1000);document.getElementById("year").textContent=new Date().getFullYear();
+const words=["ETHICAL HACKER","PYTHON DEVELOPER","CYBER SECURITY ENTHUSIAST","TECH EXPLORER"];let wi=0,ci=0,del=false;const typing=document.getElementById("typing");
+function typeEffect(){const w=words[wi];typing.textContent=w.substring(0,ci);if(!del){ci++;if(ci>w.length){del=true;setTimeout(typeEffect,1200);return;}}else{ci--;if(ci===0){del=false;wi=(wi+1)%words.length;}}setTimeout(typeEffect,del?45:90);}typeEffect();
+
+/* NAV */
+const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{navLinks.classList.toggle("open");menuBtn.textContent=navLinks.classList.contains("open")?"✕":"☰";});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuBtn.textContent="☰";}));
+document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");document.getElementById("themeBtn").textContent=document.body.classList.contains("light")?"☾":"☀";});
+document.getElementById("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("@_bnr_rizwan");}catch(e){}document.getElementById("copyBtn").textContent="COPIED ✓";setTimeout(()=>document.getElementById("copyBtn").textContent="COPY USERNAME",2000);});
+
+/* REVEAL */
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");revealObserver.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+const skillObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.width;skillObserver.unobserve(e.target);}}),{threshold:.4});
+document.querySelectorAll(".progress-bar").forEach(el=>skillObserver.observe(el));
+const topBtn=document.getElementById("topBtn");addEventListener("scroll",()=>topBtn.style.display=scrollY>400?"block":"none",{passive:true});topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+const navItems=document.querySelectorAll(".nav-links a");const activeObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)navItems.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll("main section").forEach(s=>activeObserver.observe(s));
+
+/* EXPERTISE DETAIL MODALS */
+const serviceDetails={
+"Cyber Security":["Security awareness and defensive security","Website security review (authorized scope)","Basic hardening and security recommendations","Vulnerability assessment planning"],
+"Web Development":["Responsive portfolio and business websites","Landing pages and multi-section websites","Contact forms and social integrations","Deployment and basic SEO setup"],
+"Python Development":["Python automation scripts","Utility tools and data-processing apps","API integration and backend prototypes","Debugging and code improvement"],
+"Security Testing":["Authorized web application testing","Security checklist and findings report","Basic vulnerability verification","Remediation guidance"],
+"App Development":["Android app UI prototypes","WebView and utility applications","Firebase-connected app prototypes","Testing and interface improvements"],
+"AI Technology":["AI chatbot and assistant prototypes","AI API integration","Text and workflow automation","AI-powered web application concepts"]
+};
+document.querySelectorAll(".service").forEach(el=>el.addEventListener("click",()=>{const name=el.dataset.service;document.getElementById("modalTitle").textContent=name.toUpperCase();document.getElementById("modalIntro").textContent="Explore the scope of this service and discuss a project requirement.";document.getElementById("modalList").innerHTML=serviceDetails[name].map(x=>"<li>"+esc(x)+"</li>").join("");document.getElementById("modalNote").textContent="Project scope, timeline and pricing can be discussed directly. Security testing is performed only with explicit authorization.";document.getElementById("serviceContact").href="https://wa.me/919939281615?text="+encodeURIComponent("Hello MD_RIZWAN, I am interested in "+name+". Please share details.");document.getElementById("serviceModal").classList.add("open");}));
+function closeService(){document.getElementById("serviceModal").classList.remove("open");}
+document.getElementById("closeModal").addEventListener("click",closeService);document.getElementById("serviceModal").addEventListener("click",e=>{if(e.target.id==="serviceModal")closeService();});
+
+/* QR ID */
+const vcard=["BEGIN:VCARD","VERSION:3.0","FN:MD RIZWAN","ORG:MD_RIZWAN","TITLE:Tech Enthusiast","TEL;TYPE=CELL:+919939281615","URL:https://www.instagram.com/_bnr_rizwan/","URL:https://t.me/devil147","END:VCARD"].join("\n");
+if(window.QRCode)new QRCode(document.getElementById("qrCode"),{text:vcard,width:80,height:80,colorDark:"#000",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.M});else document.getElementById("qrCode").textContent="QR";
+document.getElementById("downloadID").addEventListener("click",async()=>{if(!window.html2canvas)return alert("Download library not loaded.");const b=document.getElementById("downloadID");b.disabled=true;b.textContent="PREPARING...";try{const c=await html2canvas(document.getElementById("identityCard"),{backgroundColor:"#080808",scale:3,useCORS:true,logging:false});const a=document.createElement("a");a.download="MD_RIZWAN_DIGITAL_ID.png";a.href=c.toDataURL("image/png");a.click();b.textContent="DOWNLOADED ✓";}catch(e){alert("Download failed. Try again.");}finally{b.disabled=false;setTimeout(()=>b.textContent="⬇ DOWNLOAD ID CARD",2000);}});
+document.getElementById("shareID").addEventListener("click",async()=>{const d={title:"MD_RIZWAN | Digital Identity",text:"Connect with MD_RIZWAN\nInstagram: @_bnr_rizwan\nWhatsApp: +91 9939281615\nTelegram: @devil147",url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+"\n"+d.url);alert("Profile details copied!");}}catch(e){if(e.name!=="AbortError")alert("Unable to share right now.");}});
+
+/* PUBLIC CARD STUDIO: 55 DESIGNS */
+const palettes=[
+["Obsidian Red","#090909","#ff003c"],["Crimson Night","#24000b","#ff315c"],["Cyber Blue","#071426","#28a8ff"],["Neon Purple","#16072b","#c084fc"],["Emerald Pro","#06231c","#35e6a1"],["Royal Gold","#211707","#e9bd62"],["Arctic Silver","#18212b","#d9e6f2"],["Sunset Orange","#351407","#ff9b45"],["Ocean Teal","#05252b","#38e0d0"],["Rose Luxury","#2b0719","#ff79b0"],["Matrix Green","#031a0a","#39ff76"]];
+const templates=Array.from({length:55},(_,i)=>({name:palettes[i%palettes.length][0]+(i>=11?" "+(Math.floor(i/11)+1):""),bg:palettes[i%palettes.length][1],accent:palettes[i%palettes.length][2],style:i%5}));
+let selectedTemplate=0,photoData="";
+const templateGrid=document.getElementById("templateGrid"),publicCard=document.getElementById("publicCard");
+templates.forEach((t,i)=>{const b=document.createElement("button");b.className="template"+(i===0?" active":"");b.type="button";b.innerHTML=`<span class="template-preview" style="background:linear-gradient(135deg,${t.bg},#333);color:${t.accent};border:1px solid ${t.accent}">ID CARD</span><small>${String(i+1).padStart(2,"0")} · ${esc(t.name)}</small>`;b.addEventListener("click",()=>{selectedTemplate=i;document.querySelectorAll(".template").forEach(x=>x.classList.remove("active"));b.classList.add("active");applyTemplate();});templateGrid.appendChild(b);});
+document.getElementById("templateCount").textContent=templates.length+" designs";
+function maskedPhone(v){const digits=String(v).replace(/\D/g,"");if(digits.length<=5)return "X".repeat(Math.max(3,digits.length));return digits.slice(0,3)+"X".repeat(Math.max(3,digits.length-5))+digits.slice(-2);}
+function updatePublicCard(){
+const name=document.getElementById("cardName").value.trim()||"YOUR NAME",role=document.getElementById("cardRole").value.trim()||"YOUR DESIGNATION",org=document.getElementById("cardOrg").value.trim()||"YOUR BRAND",phone=document.getElementById("cardPhone").value.trim(),social=document.getElementById("cardInstagram").value.trim(),email=document.getElementById("cardEmail").value.trim();
+document.getElementById("pcName").textContent=name;document.getElementById("pcRole").textContent=role;document.getElementById("pcOrg").textContent=org;
+document.getElementById("pcPhone").textContent="PHONE: "+(document.getElementById("hidePhone").checked?maskedPhone(phone):phone||"Not added");
+document.getElementById("pcInstagram").textContent="SOCIAL: "+(social||"Not added");
+document.getElementById("pcEmail").textContent="EMAIL: "+(document.getElementById("hideEmail").checked&&email?"Hidden":email||"Not added");
+}
+function applyTemplate(){const t=templates[selectedTemplate];publicCard.style.background=`linear-gradient(135deg,${t.bg},#111 75%)`;publicCard.style.borderColor=t.accent;publicCard.querySelector(".pc-top").style.color=t.accent;publicCard.querySelector(".pc-name").style.color=t.accent;publicCard.querySelector(".pc-role").style.color=t.accent;publicCard.querySelector(".pc-brand").style.color=t.accent;publicCard.querySelector(".pc-avatar").style.borderColor=t.accent;publicCard.style.borderRadius=(t.style===1?"5px":t.style===2?"28px":"17px");updatePublicCard();}
+["cardName","cardRole","cardOrg","cardPhone","cardInstagram","cardEmail","hidePhone","hideEmail"].forEach(id=>document.getElementById(id).addEventListener("input",updatePublicCard));
+document.getElementById("cardPhoto").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/"))return alert("Please choose an image file.");if(f.size>10*1024*1024)return alert("Please choose an image under 10 MB.");const r=new FileReader();r.onload=()=>{photoData=r.result;document.getElementById("pcAvatar").src=photoData;const p=document.getElementById("uploadPreview");p.src=photoData;p.style.display="block";};r.readAsDataURL(f);});
+document.getElementById("pcAvatar").src=document.getElementById("profileImage").src;
+applyTemplate();
+document.getElementById("downloadPublicCard").addEventListener("click",async()=>{if(!window.html2canvas)return alert("Download library not loaded.");const b=document.getElementById("downloadPublicCard");b.disabled=true;b.textContent="RENDERING 4K...";try{const targetWidth=4096;const renderScale=Math.max(2,targetWidth/publicCard.getBoundingClientRect().width);const c=await html2canvas(publicCard,{scale:renderScale,backgroundColor:null,useCORS:true,logging:false});const a=document.createElement("a");a.download=(document.getElementById("cardName").value.trim().replace(/[^a-z0-9]/gi,"_")||"MY")+" _DIGITAL_CARD_4K.png";a.href=c.toDataURL("image/png");a.click();b.textContent="4K CARD DOWNLOADED ✓";}catch(e){console.error(e);alert("Could not render card. Try a smaller photo.");}finally{b.disabled=false;setTimeout(()=>b.textContent="⬇ DOWNLOAD 4K CARD",2200);}});
+document.getElementById("resetCard").addEventListener("click",()=>{["cardName","cardRole","cardOrg","cardPhone","cardInstagram","cardEmail"].forEach(id=>document.getElementById(id).value="");document.getElementById("hidePhone").checked=false;document.getElementById("hideEmail").checked=false;document.getElementById("cardPhoto").value="";document.getElementById("uploadPreview").style.display="none";document.getElementById("pcAvatar").src=document.getElementById("profileImage").src;photoData="";selectedTemplate=0;document.querySelectorAll(".template").forEach((x,i)=>x.classList.toggle("active",i===0));applyTemplate();});
+
+/* PRIVATE ADMIN AUTH + LIVE ANALYTICS */
+const ADMIN_EMAIL="gma360860@gmail.com";
+const adminOverlay=document.getElementById("adminOverlay");
+const adminLogin=document.getElementById("adminLogin");
+const adminDashboard=document.getElementById("adminDashboard");
+const adminLoginStatus=document.getElementById("adminLoginStatus");
+const adminDashboardStatus=document.getElementById("adminDashboardStatus");
+let adminUnsubs=[];
+const adminNum=n=>Number(n||0).toLocaleString("en-IN");
+function adminShowLogin(message="Sign in with the authorized Firebase account. Public registration is disabled."){
+ adminLogin.classList.remove("admin-hidden");adminDashboard.classList.add("admin-hidden");
+ adminLoginStatus.textContent=message;
+}
+function adminStopListeners(){adminUnsubs.forEach(fn=>{try{fn()}catch(e){}});adminUnsubs=[];}
+function adminOpen(){adminOverlay.classList.add("open");}
+document.getElementById("adminLaunch").addEventListener("click",adminOpen);
+document.getElementById("adminClose").addEventListener("click",()=>{adminOverlay.classList.remove("open");});
+adminOverlay.addEventListener("click",e=>{if(e.target===adminOverlay)adminOverlay.classList.remove("open");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")adminOverlay.classList.remove("open");});
+function adminDateKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+async function adminLoadDashboard(){
+ if(!firebaseServices){adminDashboardStatus.textContent="Firebase is not configured. Add your real Firebase Web App config in FIREBASE_CONFIG, enable Email/Password Authentication and Firestore, then deploy the security rules.";return;}
+ const {doc,onSnapshot}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+ const db=firebaseServices.db;
+ adminStopListeners();
+ adminUnsubs.push(onSnapshot(doc(db,"siteStats","visitors"),snap=>{
+  document.getElementById("adminTotal").textContent=adminNum(snap.exists()?snap.data().count:0);
+  document.getElementById("adminUpdated").textContent=snap.exists()&&snap.data().updatedAt?new Date(snap.data().updatedAt).toLocaleTimeString():"—";
+ },err=>adminDashboardStatus.textContent="Analytics read blocked: "+err.message));
+ adminUnsubs.push(onSnapshot(doc(db,"siteStats","daily_"+adminDateKey()),snap=>{
+  document.getElementById("adminToday").textContent=adminNum(snap.exists()?snap.data().count:0);
+ },err=>adminDashboardStatus.textContent="Daily analytics read blocked: "+err.message));
+ adminDashboardStatus.textContent="Live Firestore listeners active. Values update when database records change.";
+}
+document.getElementById("adminSignIn").addEventListener("click",async()=>{
+ const email=ADMIN_EMAIL,password=document.getElementById("adminPassword").value;
+ if(!password){adminLoginStatus.textContent="Enter your password.";return;}
+ if(!firebaseServices){adminLoginStatus.textContent="Firebase setup required: paste your Firebase Web App config first.";return;}
+ const btn=document.getElementById("adminSignIn");btn.disabled=true;btn.textContent="VERIFYING…";
+ try{
+  const {signInWithEmailAndPassword}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+  const credential=await signInWithEmailAndPassword(firebaseServices.auth,email,password);
+  if((credential.user.email||"").toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+   const {signOut}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");await signOut(firebaseServices.auth);
+   throw new Error("Access denied. This account is not authorized.");
+  }
+  adminLogin.classList.add("admin-hidden");adminDashboard.classList.remove("admin-hidden");
+  document.getElementById("adminPassword").value="";
+  await adminLoadDashboard();
+ }catch(err){adminLoginStatus.textContent="Login failed: "+(err.code||err.message); }
+ finally{btn.disabled=false;btn.textContent="SECURE LOGIN";}
+});
+document.getElementById("adminRefresh").addEventListener("click",adminLoadDashboard);
+document.getElementById("adminSignOut").addEventListener("click",async()=>{
+ adminStopListeners();
+ if(firebaseServices){const {signOut}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");await signOut(firebaseServices.auth);}
+ adminShowLogin("You have been logged out.");
+});
+if(firebaseServices){
+ try{
+  const {onAuthStateChanged,signOut}=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+  onAuthStateChanged(firebaseServices.auth,async user=>{
+   if(user && (user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+    adminLogin.classList.add("admin-hidden");adminDashboard.classList.remove("admin-hidden");
+    if(adminOverlay.classList.contains("open"))await adminLoadDashboard();
+   }else if(user){await signOut(firebaseServices.auth);adminShowLogin("Access denied. Only the authorized admin account is allowed.");}
+  });
+ }catch(e){console.error("Admin auth listener:",e);}
+}
+</script>
+</body>
+</html>
